@@ -1,6 +1,6 @@
 {
   "name": "@reaatech/agent-eval-harness-cost",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Cost tracking, budget management, and reporting for agent-eval-harness",
   "type": "module",
   "main": "./dist/index.cjs",
