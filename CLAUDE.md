@@ -177,7 +177,9 @@ import { MyEvaluator } from '../src/my-evaluator.js';
 describe('MyEvaluator', () => {
   it('should evaluate correctly', () => {
     const evaluator = new MyEvaluator();
-    const result = evaluator.evaluate({ /* test data */ });
+    const result = evaluator.evaluate({
+      /* test data */
+    });
     expect(result.score).toBeGreaterThan(0);
   });
 });
@@ -237,14 +239,16 @@ docker-compose up -d prometheus
 ### Tests failing with import errors
 
 Make sure you're using `.js` extensions in imports:
+
 ```typescript
 import { foo } from './bar.js'; // ✅
-import { foo } from './bar';    // ❌
+import { foo } from './bar'; // ❌
 ```
 
 ### MCP server not starting
 
 Check that port 3000 is available:
+
 ```bash
 lsof -i :3000
 ```
@@ -252,5 +256,7 @@ lsof -i :3000
 ### High judge costs
 
 Use `--budget` flag to limit spending:
+
 ```bash
 npx agent-eval-harness eval trajectories/*.jsonl --budget 5.00
+```

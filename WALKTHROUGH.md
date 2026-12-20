@@ -122,17 +122,20 @@ The repository includes pre-configured workflows:
 ### Common Issues
 
 1. **Missing dependencies**
+
    ```bash
    npm install
    ```
 
 2. **Invalid trajectory format**
+
    ```bash
     # Validate trajectory
     npx agent-eval-harness eval trajectories/my-run.jsonl --no-judge --output /dev/null
    ```
 
 3. **Budget exceeded**
+
    ```bash
    # Increase budget or reduce judge usage
    npx agent-eval-harness eval ... --budget 20.00

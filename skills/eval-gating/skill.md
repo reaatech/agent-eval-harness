@@ -67,11 +67,11 @@ gates:
 
 Three named presets for quick setup:
 
-| Preset | Overall Quality | Cost | Latency P99 | Tool Correctness | Faithfulness |
-|--------|----------------|------|-------------|------------------|--------------|
-| **standard** | >= 0.80 | <= $0.05 | <= 5000ms | >= 0.95 | >= 0.85 |
-| **strict** | >= 0.90 | <= $0.03 | <= 3000ms | >= 0.98 | >= 0.90 |
-| **lenient** | >= 0.70 | <= $0.10 | <= 10000ms | >= 0.85 | >= 0.75 |
+| Preset       | Overall Quality | Cost     | Latency P99 | Tool Correctness | Faithfulness |
+| ------------ | --------------- | -------- | ----------- | ---------------- | ------------ |
+| **standard** | >= 0.80         | <= $0.05 | <= 5000ms   | >= 0.95          | >= 0.85      |
+| **strict**   | >= 0.90         | <= $0.03 | <= 3000ms   | >= 0.98          | >= 0.90      |
+| **lenient**  | >= 0.70         | <= $0.10 | <= 10000ms  | >= 0.85          | >= 0.75      |
 
 ### Programmatic Gate Evaluation
 
@@ -90,10 +90,8 @@ const engine = createGateEngine(presets.gates);
 
 // Or build custom gates
 const engine2 = createGateEngine([
-  { name: 'quality', type: 'threshold', metric: 'overall_score',
-    operator: '>=', threshold: 0.80 },
-  { name: 'cost', type: 'threshold', metric: 'avg_cost_per_task',
-    operator: '<=', threshold: 0.05 },
+  { name: 'quality', type: 'threshold', metric: 'overall_score', operator: '>=', threshold: 0.8 },
+  { name: 'cost', type: 'threshold', metric: 'avg_cost_per_task', operator: '<=', threshold: 0.05 },
 ]);
 
 // evaluate() is synchronous
@@ -104,7 +102,7 @@ if (summary.overallPassed) {
   process.exit(0);
 } else {
   console.log('Gates failed:');
-  for (const r of summary.results.filter(r => !r.passed)) {
+  for (const r of summary.results.filter((r) => !r.passed)) {
     console.log(`  ${r.name}: ${r.actualValue} (threshold: ${r.threshold})`);
   }
   process.exit(1);
@@ -153,7 +151,7 @@ const summary = engine.evaluate(results);
 
 // GitHub Annotations for PR
 const annotations = CIIntegration.generateGitHubAnnotations(summary);
-annotations.forEach(a => console.log(a));
+annotations.forEach((a) => console.log(a));
 
 // JUnit XML for test reporters
 writeJUnitReport(summary, './reports/gates.xml');
@@ -204,13 +202,13 @@ jobs:
 
 ## Key Metrics
 
-| Metric | Description | Typical Threshold |
-|--------|-------------|-------------------|
-| `overall_score` | Combined quality | >= 0.80 |
-| `cost_per_task` | Average task cost | <= $0.05 |
-| `latency_p99` | 99th percentile latency | <= 5000ms |
-| `tool_correctness` | Tool usage accuracy | >= 0.95 |
-| `faithfulness` | Context adherence | >= 0.85 |
+| Metric             | Description             | Typical Threshold |
+| ------------------ | ----------------------- | ----------------- |
+| `overall_score`    | Combined quality        | >= 0.80           |
+| `cost_per_task`    | Average task cost       | <= $0.05          |
+| `latency_p99`      | 99th percentile latency | <= 5000ms         |
+| `tool_correctness` | Tool usage accuracy     | >= 0.95           |
+| `faithfulness`     | Context adherence       | >= 0.85           |
 
 ## Gate Types
 

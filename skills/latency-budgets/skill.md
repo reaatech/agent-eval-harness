@@ -52,7 +52,7 @@ import { analyzeOptimization, LatencyTracker } from '@reaatech/agent-eval-harnes
 // analyzeOptimization(trajectory): OptimizationResult
 const optimization = analyzeOptimization(trajectory);
 console.log(`Bottlenecks: ${optimization.bottlenecks.length}`);
-console.log(`Recommendations: ${optimization.recommendations.map(r => r.type)}`);
+console.log(`Recommendations: ${optimization.recommendations.map((r) => r.type)}`);
 
 // Track latency trends over time
 const tracker = new LatencyTracker();
@@ -62,28 +62,28 @@ const trends = tracker.getTrends();
 
 ## Key Metrics
 
-| Metric | Description | Typical Target |
-|--------|-------------|----------------|
-| `p50_ms` | Median latency | <1000ms |
-| `p90_ms` | 90th percentile | <2000ms |
-| `p99_ms` | 99th percentile | <5000ms |
-| `trajectory_total_ms` | End-to-end time | <30000ms |
+| Metric                | Description     | Typical Target |
+| --------------------- | --------------- | -------------- |
+| `p50_ms`              | Median latency  | <1000ms        |
+| `p90_ms`              | 90th percentile | <2000ms        |
+| `p99_ms`              | 99th percentile | <5000ms        |
+| `trajectory_total_ms` | End-to-end time | <30000ms       |
 
 ## Latency Presets
 
-| Preset | P50 | P90 | P99 | Trajectory Total |
-|--------|-----|-----|-----|------------------|
-| `strict` | 500ms | 1000ms | 2000ms | 15s |
-| `moderate` | 1000ms | 2000ms | 5000ms | 30s |
-| `lenient` | 2000ms | 4000ms | 10000ms | 60s |
+| Preset     | P50    | P90    | P99     | Trajectory Total |
+| ---------- | ------ | ------ | ------- | ---------------- |
+| `strict`   | 500ms  | 1000ms | 2000ms  | 15s              |
+| `moderate` | 1000ms | 2000ms | 5000ms  | 30s              |
+| `lenient`  | 2000ms | 4000ms | 10000ms | 60s              |
 
 ## Component Breakdown
 
-| Component | Description | Typical Budget |
-|-----------|-------------|----------------|
-| `llm_call` | LLM API response time | 800ms |
-| `tool_invocation` | Tool execution time | 200ms |
-| `overhead` | Network + serialization | 100ms |
+| Component         | Description             | Typical Budget |
+| ----------------- | ----------------------- | -------------- |
+| `llm_call`        | LLM API response time   | 800ms          |
+| `tool_invocation` | Tool execution time     | 200ms          |
+| `overhead`        | Network + serialization | 100ms          |
 
 ## Best Practices
 

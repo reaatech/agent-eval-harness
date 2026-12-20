@@ -61,12 +61,12 @@ console.log(`Turn diffs: ${diff.turnDiffs.length}`);
 
 ## Key Metrics
 
-| Metric | Description | Range |
-|--------|-------------|-------|
-| `overall_score` | Combined quality score | 0-1 |
-| `coherence` | Conversation flow quality | 0-1 |
-| `goal_completion` | Task completion rate | 0-1 |
-| `turn_quality` | Average per-turn quality | 0-1 |
+| Metric            | Description               | Range |
+| ----------------- | ------------------------- | ----- |
+| `overall_score`   | Combined quality score    | 0-1   |
+| `coherence`       | Conversation flow quality | 0-1   |
+| `goal_completion` | Task completion rate      | 0-1   |
+| `turn_quality`    | Average per-turn quality  | 0-1   |
 
 ## Best Practices
 

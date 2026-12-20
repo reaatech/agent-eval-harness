@@ -1,4 +1,5 @@
 ---
+
 agent_id: "agent-eval-harness"
 display_name: "Agent Eval Harness"
 version: "0.1.0"
@@ -45,19 +46,19 @@ pipelines.
 
 ### Key Components
 
-| Component | Location | Purpose |
-|-----------|----------|---------|
-| **Trajectory Evaluator** | `src/trajectory/` | Multi-turn conversation quality assessment |
-| **Tool-Use Validator** | `src/tool-use/` | Verify tool call correctness |
-| **Cost Tracker** | `src/cost/` | Per-task cost calculation with budget enforcement |
-| **Latency Monitor** | `src/latency/` | SLA enforcement and optimization analysis |
-| **LLM Judge** | `src/judge/` | Provider-agnostic calibrated quality scoring |
-| **Golden Manager** | `src/golden/` | Reference trajectory management and curation |
-| **Suite Runner** | `src/suite/` | Orchestrated evaluation runs with aggregation |
-| **Gate Engine** | `src/gate/` | CI regression gates with JUnit/GitHub output |
-| **MCP Server** | `src/mcp-server/` | Three-layer MCP tool exposure (stdio transport) |
-| **Observability** | `src/observability/` | OTel tracing, metrics, structured logging, dashboards |
-| **CLI** | `src/cli/` | Command-line interface (eval, judge, compare, gate, golden, report, serve) |
+| Component                | Location             | Purpose                                                                    |
+| ------------------------ | -------------------- | -------------------------------------------------------------------------- |
+| **Trajectory Evaluator** | `src/trajectory/`    | Multi-turn conversation quality assessment                                 |
+| **Tool-Use Validator**   | `src/tool-use/`      | Verify tool call correctness                                               |
+| **Cost Tracker**         | `src/cost/`          | Per-task cost calculation with budget enforcement                          |
+| **Latency Monitor**      | `src/latency/`       | SLA enforcement and optimization analysis                                  |
+| **LLM Judge**            | `src/judge/`         | Provider-agnostic calibrated quality scoring                               |
+| **Golden Manager**       | `src/golden/`        | Reference trajectory management and curation                               |
+| **Suite Runner**         | `src/suite/`         | Orchestrated evaluation runs with aggregation                              |
+| **Gate Engine**          | `src/gate/`          | CI regression gates with JUnit/GitHub output                               |
+| **MCP Server**           | `src/mcp-server/`    | Three-layer MCP tool exposure (stdio transport)                            |
+| **Observability**        | `src/observability/` | OTel tracing, metrics, structured logging, dashboards                      |
+| **CLI**                  | `src/cli/`           | Command-line interface (eval, judge, compare, gate, golden, report, serve) |
 
 ---
 
@@ -70,13 +71,13 @@ use the MCP protocol via stdio transport (`StdioServerTransport`).
 
 Fast, stateless, composable operations for mid-task self-evaluation:
 
-| Tool | Input | Output | Use Case |
-|------|-------|--------|----------|
-| `eval.judge.faithfulness` | `{ context, response }` | `{ score, explanation, confidence }` | Check if response is faithful to context |
-| `eval.judge.relevance` | `{ intent, response }` | `{ score, explanation, confidence }` | Check if response addresses intent |
-| `eval.judge.tool_correctness` | `{ expected_tool, actual_tool, arguments?, result? }` | `{ score, explanation, confidence }` | Validate tool selection and arguments |
-| `eval.judge.cost_check` | `{ trajectory, budget }` | `{ within_budget, cost, budget, usage_percentage }` | Verify cost within budget |
-| `eval.judge.latency_check` | `{ trajectory, sla }` | `{ within_sla, p99_ms, p50_ms, p90_ms, total_ms }` | Verify latency within SLA |
+| Tool                          | Input                                                 | Output                                              | Use Case                                 |
+| ----------------------------- | ----------------------------------------------------- | --------------------------------------------------- | ---------------------------------------- |
+| `eval.judge.faithfulness`     | `{ context, response }`                               | `{ score, explanation, confidence }`                | Check if response is faithful to context |
+| `eval.judge.relevance`        | `{ intent, response }`                                | `{ score, explanation, confidence }`                | Check if response addresses intent       |
+| `eval.judge.tool_correctness` | `{ expected_tool, actual_tool, arguments?, result? }` | `{ score, explanation, confidence }`                | Validate tool selection and arguments    |
+| `eval.judge.cost_check`       | `{ trajectory, budget }`                              | `{ within_budget, cost, budget, usage_percentage }` | Verify cost within budget                |
+| `eval.judge.latency_check`    | `{ trajectory, sla }`                                 | `{ within_sla, p99_ms, p50_ms, p90_ms, total_ms }`  | Verify latency within SLA                |
 
 **Example: Agent self-evaluation mid-task**
 
@@ -98,13 +99,13 @@ trajectory objects (not file paths). Storage is in-memory per session.
 > **Note:** The suite MCP tools use a mock evaluator that always returns score=0.85.
 > For real evaluation, use the library API or CLI directly.
 
-| Tool | Input | Output | Use Case |
-|------|-------|--------|----------|
-| `eval.suite.run` | `{ trajectories, config? }` | `{ run_id, status, total_trajectories, completed, failed, duration_ms }` | Execute full evaluation suite |
-| `eval.suite.status` | `{ run_id }` | `{ run_id, status, progress, completed, total, started_at, ended_at }` | Get evaluation run status |
-| `eval.suite.results` | `{ run_id, format? }` | Aggregated results or summary | Retrieve evaluation results |
-| `eval.suite.compare` | `{ baseline_run, candidate_run }` | `{ score_diff, verdict, regressions, improvements, key_findings }` | Compare two evaluation runs |
-| `eval.suite.baseline` | `{ run_id, name? }` | `{ baseline_id, name, set_at }` | Set baseline for regression |
+| Tool                  | Input                             | Output                                                                   | Use Case                      |
+| --------------------- | --------------------------------- | ------------------------------------------------------------------------ | ----------------------------- |
+| `eval.suite.run`      | `{ trajectories, config? }`       | `{ run_id, status, total_trajectories, completed, failed, duration_ms }` | Execute full evaluation suite |
+| `eval.suite.status`   | `{ run_id }`                      | `{ run_id, status, progress, completed, total, started_at, ended_at }`   | Get evaluation run status     |
+| `eval.suite.results`  | `{ run_id, format? }`             | Aggregated results or summary                                            | Retrieve evaluation results   |
+| `eval.suite.compare`  | `{ baseline_run, candidate_run }` | `{ score_diff, verdict, regressions, improvements, key_findings }`       | Compare two evaluation runs   |
+| `eval.suite.baseline` | `{ run_id, name? }`               | `{ baseline_id, name, set_at }`                                          | Set baseline for regression   |
 
 **Example: Developer running eval suite**
 
@@ -116,15 +117,25 @@ trajectory objects (not file paths). Storage is in-memory per session.
       {
         "trajectory_id": "traj-1",
         "turns": [
-          {"turn_id": 1, "role": "user", "content": "Reset my password", "timestamp": "2026-04-15T23:00:00Z"},
-          {"turn_id": 1, "role": "agent", "content": "What's your email?", "timestamp": "2026-04-15T23:00:01Z"}
+          {
+            "turn_id": 1,
+            "role": "user",
+            "content": "Reset my password",
+            "timestamp": "2026-04-15T23:00:00Z"
+          },
+          {
+            "turn_id": 1,
+            "role": "agent",
+            "content": "What's your email?",
+            "timestamp": "2026-04-15T23:00:01Z"
+          }
         ]
       }
     ],
     "config": {
       "metrics": ["faithfulness", "relevance", "tool_correctness", "cost", "latency"],
       "judge_model": "claude-opus",
-      "budget_limit": 10.00
+      "budget_limit": 10.0
     }
   }
 }
@@ -134,11 +145,11 @@ trajectory objects (not file paths). Storage is in-memory per session.
 
 Opinionated, blocking operations for CI/CD. Uses in-memory gate storage per session.
 
-| Tool | Input | Output | Use Case |
-|------|-------|--------|----------|
-| `eval.gate.run` | `{ run_id?, gate_config?, results?, comparison? }` | `{ passed, total_gates, passed_gates, failed_gates, results, exit_code }` | Run CI-style pass/fail gate |
-| `eval.gate.config` | `{ action, config?, preset? }` | `{ gates }` or `{ success, gates_loaded }` | Get/set/list gate configuration |
-| `eval.gate.diff` | `{ baseline, candidate, metrics? }` | `{ score_diff, metric_diffs, regressions, improvements, verdict }` | Get detailed diff from baseline |
+| Tool               | Input                                              | Output                                                                    | Use Case                        |
+| ------------------ | -------------------------------------------------- | ------------------------------------------------------------------------- | ------------------------------- |
+| `eval.gate.run`    | `{ run_id?, gate_config?, results?, comparison? }` | `{ passed, total_gates, passed_gates, failed_gates, results, exit_code }` | Run CI-style pass/fail gate     |
+| `eval.gate.config` | `{ action, config?, preset? }`                     | `{ gates }` or `{ success, gates_loaded }`                                | Get/set/list gate configuration |
+| `eval.gate.diff`   | `{ baseline, candidate, metrics? }`                | `{ score_diff, metric_diffs, regressions, improvements, verdict }`        | Get detailed diff from baseline |
 
 **Example: CI pipeline gate check**
 
@@ -170,15 +181,15 @@ Opinionated, blocking operations for CI/CD. Uses in-memory gate storage per sess
 
 ### Required Fields
 
-| Field | Required | Type | Description |
-|-------|----------|------|-------------|
-| `turn_id` | yes | number | Unique turn identifier within trajectory |
-| `role` | yes | string | `"user"` or `"agent"` |
-| `content` | yes | string | Message content |
-| `timestamp` | yes | string | ISO-8601 timestamp |
-| `tool_calls` | no | array | Tool invocations (agent turns only) |
-| `latency_ms` | no | number | Turn latency in milliseconds |
-| `cost` | no | object | Token usage and cost breakdown |
+| Field        | Required | Type   | Description                              |
+| ------------ | -------- | ------ | ---------------------------------------- |
+| `turn_id`    | yes      | number | Unique turn identifier within trajectory |
+| `role`       | yes      | string | `"user"` or `"agent"`                    |
+| `content`    | yes      | string | Message content                          |
+| `timestamp`  | yes      | string | ISO-8601 timestamp                       |
+| `tool_calls` | no       | array  | Tool invocations (agent turns only)      |
+| `latency_ms` | no       | number | Turn latency in milliseconds             |
+| `cost`       | no       | object | Token usage and cost breakdown           |
 
 ### Tool Call Structure
 
@@ -267,7 +278,7 @@ judge:
   # Calibration settings
   calibration:
     enabled: true
-    calibration_method: 'temperature_scaling'
+    calibration_method: "temperature_scaling"
 
   # Consensus settings
   consensus:
@@ -287,11 +298,11 @@ judge:
 
 Three calibration methods are available:
 
-| Method | Description |
-|--------|-------------|
+| Method                | Description                                               |
+| --------------------- | --------------------------------------------------------- |
 | `temperature_scaling` | Adjusts logit temperature via grid search to minimize MAE |
-| `isotonic_regression` | Non-parametric calibration preserving ranking |
-| `linear` | Simple linear regression fit |
+| `isotonic_regression` | Non-parametric calibration preserving ranking             |
+| `linear`              | Simple linear regression fit                              |
 
 ### Calibration Process
 
@@ -303,8 +314,8 @@ Three calibration methods are available:
 import { JudgeCalibrator } from '@reaatech/agent-eval-harness';
 
 const calibrator = new JudgeCalibrator({ method: 'temperature_scaling' });
-calibrator.addCalibrationData({ raw: 0.65, expected: 0.80 });
-calibrator.addCalibrationData({ raw: 0.90, expected: 0.95 });
+calibrator.addCalibrationData({ raw: 0.65, expected: 0.8 });
+calibrator.addCalibrationData({ raw: 0.9, expected: 0.95 });
 await calibrator.calibrate();
 
 const calibrated = calibrator.apply(0.72);
@@ -379,11 +390,11 @@ cost:
 
 Three named presets are available for quick setup:
 
-| Preset | Per Task | Per Trajectory | Daily |
-|--------|----------|----------------|-------|
-| `strict` | $0.01 | $0.50 | $10.00 |
-| `moderate` | $0.05 | $1.00 | $50.00 |
-| `lenient` | $0.10 | $5.00 | $100.00 |
+| Preset     | Per Task | Per Trajectory | Daily   |
+| ---------- | -------- | -------------- | ------- |
+| `strict`   | $0.01    | $0.50          | $10.00  |
+| `moderate` | $0.05    | $1.00          | $50.00  |
+| `lenient`  | $0.10    | $5.00          | $100.00 |
 
 ### Cost Breakdown
 
@@ -394,9 +405,9 @@ The harness tracks costs at multiple levels:
   "trajectory_id": "traj-123",
   "total_cost": 0.0234,
   "breakdown": {
-    "llm_calls": 0.0180,
+    "llm_calls": 0.018,
     "tool_invocations": 0.0054,
-    "judge_evaluations": 0.0000
+    "judge_evaluations": 0.0
   },
   "per_turn": [
     { "turn_id": 1, "cost": 0.0045, "tokens": { "input": 150, "output": 45 } },
@@ -410,7 +421,12 @@ The harness tracks costs at multiple levels:
 Export cost data in multiple formats:
 
 ```typescript
-import { generateCostReport, exportToCsv, exportToJson, formatCost } from '@reaatech/agent-eval-harness';
+import {
+  generateCostReport,
+  exportToCsv,
+  exportToJson,
+  formatCost,
+} from '@reaatech/agent-eval-harness';
 
 const report = generateCostReport(trajectories);
 console.log(formatCost(report.totalCost));
@@ -430,10 +446,10 @@ const json = exportToJson(report);
 latency:
   # Budget thresholds
   budgets:
-    per_turn_p50: 1000    # 1 second
-    per_turn_p90: 2000    # 2 seconds
-    per_turn_p99: 5000    # 5 seconds
-    trajectory_total: 30000  # 30 seconds
+    per_turn_p50: 1000 # 1 second
+    per_turn_p90: 2000 # 2 seconds
+    per_turn_p99: 5000 # 5 seconds
+    trajectory_total: 30000 # 30 seconds
 
   # Component breakdown
   components:
@@ -444,11 +460,11 @@ latency:
 
 ### Latency Presets
 
-| Preset | P50 | P90 | P99 | Trajectory Total |
-|--------|-----|-----|-----|------------------|
-| `strict` | 500ms | 1000ms | 2000ms | 15s |
-| `moderate` | 1000ms | 2000ms | 5000ms | 30s |
-| `lenient` | 2000ms | 4000ms | 10000ms | 60s |
+| Preset     | P50    | P90    | P99     | Trajectory Total |
+| ---------- | ------ | ------ | ------- | ---------------- |
+| `strict`   | 500ms  | 1000ms | 2000ms  | 15s              |
+| `moderate` | 1000ms | 2000ms | 5000ms  | 30s              |
+| `lenient`  | 2000ms | 4000ms | 10000ms | 60s              |
 
 ### Latency Monitoring
 
@@ -500,7 +516,12 @@ tool_validation:
 ### Validation Example
 
 ```typescript
-import { validateTrajectory, validateSchema, verifyResult, createToolSchema } from '@reaatech/agent-eval-harness';
+import {
+  validateTrajectory,
+  validateSchema,
+  verifyResult,
+  createToolSchema,
+} from '@reaatech/agent-eval-harness';
 
 const toolSchemas = {
   send_reset_email: createToolSchema({
@@ -661,11 +682,11 @@ gates:
 
 Three presets provide ready-made gate configurations:
 
-| Preset | Overall Quality | Cost | Latency P99 | Tool Correctness | Faithfulness |
-|--------|----------------|------|-------------|------------------|--------------|
-| **standard** | >= 0.80 | <= $0.05 | <= 5000ms | >= 0.90 | >= 0.80 |
-| **strict** | >= 0.90 | <= $0.02 | <= 2000ms | >= 0.95 | >= 0.90 |
-| **lenient** | >= 0.60 | <= $0.10 | <= 10000ms | >= 0.70 | >= 0.60 |
+| Preset       | Overall Quality | Cost     | Latency P99 | Tool Correctness | Faithfulness |
+| ------------ | --------------- | -------- | ----------- | ---------------- | ------------ |
+| **standard** | >= 0.80         | <= $0.05 | <= 5000ms   | >= 0.90          | >= 0.80      |
+| **strict**   | >= 0.90         | <= $0.02 | <= 2000ms   | >= 0.95          | >= 0.90      |
+| **lenient**  | >= 0.60         | <= $0.10 | <= 10000ms  | >= 0.70          | >= 0.60      |
 
 ### Programmatic Gate Construction
 
@@ -687,7 +708,7 @@ const engine = createGateEngine(standard.gates);
 
 // Or build custom gates
 const customGates = [
-  createOverallQualityGate(0.80),
+  createOverallQualityGate(0.8),
   createCostGate(0.05),
   createLatencyGate(5000),
   createNoRegressionGate(baselineResults, 'overall_score'),
@@ -766,15 +787,15 @@ await withTracing('my_custom_span', async (span) => {
 
 ### Metrics (7 OTel Instruments)
 
-| Metric | Type | Description |
-|--------|------|-------------|
-| `agent_eval.runs.total` | Counter | Total evaluation runs |
-| `agent_eval.trajectories.evaluated` | Counter | Trajectories processed |
-| `agent_eval.judge.calls` | Counter | LLM judge API calls |
-| `agent_eval.judge.cost` | Histogram | Judge cost per run |
-| `agent_eval.gates.result` | Histogram | Gate pass/fail (1/0) |
-| `agent_eval.cost.per_task` | Histogram | Cost per task |
-| `agent_eval.latency.p99` | Histogram | P99 latency per run |
+| Metric                              | Type      | Description            |
+| ----------------------------------- | --------- | ---------------------- |
+| `agent_eval.runs.total`             | Counter   | Total evaluation runs  |
+| `agent_eval.trajectories.evaluated` | Counter   | Trajectories processed |
+| `agent_eval.judge.calls`            | Counter   | LLM judge API calls    |
+| `agent_eval.judge.cost`             | Histogram | Judge cost per run     |
+| `agent_eval.gates.result`           | Histogram | Gate pass/fail (1/0)   |
+| `agent_eval.cost.per_task`          | Histogram | Cost per task          |
+| `agent_eval.latency.p99`            | Histogram | P99 latency per run    |
 
 ```typescript
 import { getMetricsManager, incrementCounter } from '@reaatech/agent-eval-harness';
@@ -861,18 +882,18 @@ docker-compose up -d
 
 Ten specialized skill documents in `skills/` provide in-depth guidance for each evaluation domain:
 
-| Skill | File | Focus |
-|-------|------|-------|
-| Trajectory Evaluation | `skills/trajectory-eval/skill.md` | Multi-turn quality, coherence, goal completion |
-| Tool-Use Validation | `skills/tool-use-validation/skill.md` | Tool selection, schema compliance, argument validation |
-| Cost Tracking | `skills/cost-tracking/skill.md` | Per-task costs, budget alerts, optimization |
-| Latency Budgets | `skills/latency-budgets/skill.md` | P50/P90/P99 monitoring, SLA enforcement |
-| LLM Judge | `skills/llm-judge-calibrated/skill.md` | Provider-agnostic judge, calibration, consensus |
-| Golden Trajectories | `skills/golden-trajectories/skill.md` | Reference trajectory creation, annotation, comparison |
-| Regression Suites | `skills/regression-suites/skill.md` | Suite orchestration, run comparison, significance |
-| Faithfulness Scoring | `skills/faithfulness-scoring/skill.md` | Hallucination detection, context adherence |
-| Relevance Scoring | `skills/relevance-scoring/skill.md` | Intent alignment, response utility |
-| Eval Gating | `skills/eval-gating/skill.md` | CI/CD quality gates, threshold/baseline/statistical gates |
+| Skill                 | File                                   | Focus                                                     |
+| --------------------- | -------------------------------------- | --------------------------------------------------------- |
+| Trajectory Evaluation | `skills/trajectory-eval/skill.md`      | Multi-turn quality, coherence, goal completion            |
+| Tool-Use Validation   | `skills/tool-use-validation/skill.md`  | Tool selection, schema compliance, argument validation    |
+| Cost Tracking         | `skills/cost-tracking/skill.md`        | Per-task costs, budget alerts, optimization               |
+| Latency Budgets       | `skills/latency-budgets/skill.md`      | P50/P90/P99 monitoring, SLA enforcement                   |
+| LLM Judge             | `skills/llm-judge-calibrated/skill.md` | Provider-agnostic judge, calibration, consensus           |
+| Golden Trajectories   | `skills/golden-trajectories/skill.md`  | Reference trajectory creation, annotation, comparison     |
+| Regression Suites     | `skills/regression-suites/skill.md`    | Suite orchestration, run comparison, significance         |
+| Faithfulness Scoring  | `skills/faithfulness-scoring/skill.md` | Hallucination detection, context adherence                |
+| Relevance Scoring     | `skills/relevance-scoring/skill.md`    | Intent alignment, response utility                        |
+| Eval Gating           | `skills/eval-gating/skill.md`          | CI/CD quality gates, threshold/baseline/statistical gates |
 
 ---
 
@@ -912,14 +933,14 @@ tests/
 
 Six cloud platforms are supported via Terraform modules in `infra/`:
 
-| Platform | Compute | State |
-|----------|---------|-------|
-| **GCP** | Cloud Run (0-5 instances, 512Mi-1GB, 300s timeout) | `infra/environments/dev/`, `infra/environments/prod/` |
-| **AWS** | ECS Fargate + RDS + ElastiCache + S3 | `infra/modules/aws-*` |
-| **Azure** | Container Apps + PostgreSQL + Redis + Blob Storage | `infra/modules/azure-container-apps/` |
-| **OCI** | OKE (Kubernetes) + Object Storage | `infra/modules/oci-oke/` |
-| **Netlify** | Serverless Functions | `infra/modules/netlify/` |
-| **Vercel** | Serverless Functions | `infra/modules/vercel/` |
+| Platform    | Compute                                            | State                                                 |
+| ----------- | -------------------------------------------------- | ----------------------------------------------------- |
+| **GCP**     | Cloud Run (0-5 instances, 512Mi-1GB, 300s timeout) | `infra/environments/dev/`, `infra/environments/prod/` |
+| **AWS**     | ECS Fargate + RDS + ElastiCache + S3               | `infra/modules/aws-*`                                 |
+| **Azure**   | Container Apps + PostgreSQL + Redis + Blob Storage | `infra/modules/azure-container-apps/`                 |
+| **OCI**     | OKE (Kubernetes) + Object Storage                  | `infra/modules/oci-oke/`                              |
+| **Netlify** | Serverless Functions                               | `infra/modules/netlify/`                              |
+| **Vercel**  | Serverless Functions                               | `infra/modules/vercel/`                               |
 
 ---
 

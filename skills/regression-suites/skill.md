@@ -33,7 +33,11 @@ npx agent-eval-harness compare results/baseline.json results/candidate.json \
 ### Programmatic Suite Runner
 
 ```typescript
-import { createSuiteRunner, ResultsAggregator, createResultsAggregator } from '@reaatech/agent-eval-harness';
+import {
+  createSuiteRunner,
+  ResultsAggregator,
+  createResultsAggregator,
+} from '@reaatech/agent-eval-harness';
 
 const runner = createSuiteRunner({
   concurrency: 5,
@@ -88,7 +92,12 @@ for (const r of diff.regressions) {
 ### Suite Configuration
 
 ```typescript
-import { parseConfig, validateConfig, createDefaultConfig, calculateOverallScore } from '@reaatech/agent-eval-harness';
+import {
+  parseConfig,
+  validateConfig,
+  createDefaultConfig,
+  calculateOverallScore,
+} from '@reaatech/agent-eval-harness';
 
 // Parse YAML config
 const config = parseConfig('eval-config.yaml');
@@ -103,21 +112,21 @@ const score = calculateOverallScore(metrics, config.metrics);
 
 ## Key Metrics
 
-| Metric | Description | Target |
-|--------|-------------|--------|
-| `score_diff` | Quality delta from baseline | >0 |
-| `statistical_significance` | p-value for change | <0.05 |
-| `regression_count` | Metrics that degraded | 0 |
-| `improvement_count` | Metrics that improved | >0 |
+| Metric                     | Description                 | Target |
+| -------------------------- | --------------------------- | ------ |
+| `score_diff`               | Quality delta from baseline | >0     |
+| `statistical_significance` | p-value for change          | <0.05  |
+| `regression_count`         | Metrics that degraded       | 0      |
+| `improvement_count`        | Metrics that improved       | >0     |
 
 ## Verdict Types
 
-| Verdict | Condition |
-|---------|-----------|
-| `improved` | Score increased significantly |
-| `regressed` | Score decreased significantly |
-| `unchanged` | No significant difference |
-| `mixed` | Some metrics improved, others regressed |
+| Verdict     | Condition                               |
+| ----------- | --------------------------------------- |
+| `improved`  | Score increased significantly           |
+| `regressed` | Score decreased significantly           |
+| `unchanged` | No significant difference               |
+| `mixed`     | Some metrics improved, others regressed |
 
 ## Best Practices
 

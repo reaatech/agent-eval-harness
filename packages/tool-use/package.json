@@ -36,13 +36,17 @@
     "directory": "packages/tool-use"
   },
   "devDependencies": {
-    "tsup": "^8.4.0",
-    "typescript": "^5.8.3",
-    "@types/node": "^26.0.1"
+    "tsup": "^9.0.0",
+    "typescript": "npm:@typescript/typescript6@6.0.2",
+    "@types/node": "^26.6.12"
   },
   "author": "Rick Somers <rick@reaatech.com> (https://reaatech.com)",
   "homepage": "https://github.com/reaatech/agent-eval-harness/tree/main/packages/tool-use#readme",
   "bugs": {
     "url": "https://github.com/reaatech/agent-eval-harness/issues"
+  },
+  "engines": {
+    "node": ">=22.18.0",
+    "pnpm": ">=12.30.1"
   }
 }

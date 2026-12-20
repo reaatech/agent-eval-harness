@@ -39,7 +39,7 @@ const schema = createToolSchema({
 
 const result = validateSchema(toolCall, schema);
 console.log(`Valid: ${result.valid}`);
-console.log(`Issues: ${result.issues.map(i => i.message)}`);
+console.log(`Issues: ${result.issues.map((i) => i.message)}`);
 ```
 
 ### Full Trajectory Validation
@@ -73,17 +73,17 @@ import { verifyResult } from '@reaatech/agent-eval-harness';
 
 const verification = verifyResult(toolCall, toolSchemas);
 console.log(`Has hallucination: ${verification.hasHallucination}`);
-console.log(`Issues: ${verification.issues.map(i => i.type)}`);
+console.log(`Issues: ${verification.issues.map((i) => i.type)}`);
 ```
 
 ## Key Metrics
 
-| Metric | Description | Range |
-|--------|-------------|-------|
-| `tool_selection_accuracy` | Correct tool chosen | 0-1 |
-| `argument_validity` | Arguments match schema | 0-1 |
-| `result_usage` | Results used correctly | 0-1 |
-| `hallucination_rate` | Hallucinated results | 0-1 |
+| Metric                    | Description            | Range |
+| ------------------------- | ---------------------- | ----- |
+| `tool_selection_accuracy` | Correct tool chosen    | 0-1   |
+| `argument_validity`       | Arguments match schema | 0-1   |
+| `result_usage`            | Results used correctly | 0-1   |
+| `hallucination_rate`      | Hallucinated results   | 0-1   |
 
 ## Validation Rules
 

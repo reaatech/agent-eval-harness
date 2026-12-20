@@ -48,7 +48,7 @@ const engine = new JudgeEngine({
 
 const result = await engine.judge({
   type: 'faithfulness',
-  context: "Account email: john@example.com",
+  context: 'Account email: john@example.com',
   response: "I've emailed john@example.com",
 });
 
@@ -68,11 +68,11 @@ const scores = await engine.judgeBatch([
 
 ## Key Metrics
 
-| Metric | Description | Target |
-|--------|-------------|--------|
-| `faithfulness_score` | Context adherence | >0.85 |
-| `hallucination_rate` | Fabricated information | <0.05 |
-| `context_usage` | Proper context utilization | >0.90 |
+| Metric               | Description                | Target |
+| -------------------- | -------------------------- | ------ |
+| `faithfulness_score` | Context adherence          | >0.85  |
+| `hallucination_rate` | Fabricated information     | <0.05  |
+| `context_usage`      | Proper context utilization | >0.90  |
 
 ## Scoring Criteria
 
@@ -84,6 +84,7 @@ const scores = await engine.judgeBatch([
 ## Prompt Template
 
 The faithfulness prompt includes:
+
 - System message defining the evaluation task
 - Context and response to evaluate
 - Scoring rubric (0-1 scale)

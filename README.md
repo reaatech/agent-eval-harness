@@ -119,20 +119,20 @@ console.log(`Cost: $${cost.total_cost.toFixed(4)}`);
 
 ## Packages
 
-| Package | Description |
-| ------- | ----------- |
-| [`@reaatech/agent-eval-harness-types`](./packages/types) | Shared domain types and Zod schemas |
-| [`@reaatech/agent-eval-harness-trajectory`](./packages/trajectory) | Trajectory loading, multi-turn evaluation, and golden comparison |
-| [`@reaatech/agent-eval-harness-tool-use`](./packages/tool-use) | Tool-call validation, schema compliance, and result verification |
-| [`@reaatech/agent-eval-harness-cost`](./packages/cost) | Cost tracking, budget management, and reporting |
-| [`@reaatech/agent-eval-harness-latency`](./packages/latency) | Latency monitoring, SLA enforcement, and optimization |
-| [`@reaatech/agent-eval-harness-judge`](./packages/judge) | Provider-agnostic LLM-as-judge with calibration and consensus |
-| [`@reaatech/agent-eval-harness-golden`](./packages/golden) | Golden trajectory creation, comparison, and curation |
-| [`@reaatech/agent-eval-harness-suite`](./packages/suite) | Orchestrated suite runner with results aggregation |
-| [`@reaatech/agent-eval-harness-gate`](./packages/gate) | CI regression gates with JUnit/GitHub integration |
-| [`@reaatech/agent-eval-harness-mcp-server`](./packages/mcp-server) | Three-layer MCP tool server |
-| [`@reaatech/agent-eval-harness-cli`](./packages/cli) | CLI with 7 subcommands for eval, judge, gate, and more |
-| [`@reaatech/agent-eval-harness-observability`](./packages/observability) | OpenTelemetry tracing, metrics, and structured logging |
+| Package                                                                  | Description                                                      |
+| ------------------------------------------------------------------------ | ---------------------------------------------------------------- |
+| [`@reaatech/agent-eval-harness-types`](./packages/types)                 | Shared domain types and Zod schemas                              |
+| [`@reaatech/agent-eval-harness-trajectory`](./packages/trajectory)       | Trajectory loading, multi-turn evaluation, and golden comparison |
+| [`@reaatech/agent-eval-harness-tool-use`](./packages/tool-use)           | Tool-call validation, schema compliance, and result verification |
+| [`@reaatech/agent-eval-harness-cost`](./packages/cost)                   | Cost tracking, budget management, and reporting                  |
+| [`@reaatech/agent-eval-harness-latency`](./packages/latency)             | Latency monitoring, SLA enforcement, and optimization            |
+| [`@reaatech/agent-eval-harness-judge`](./packages/judge)                 | Provider-agnostic LLM-as-judge with calibration and consensus    |
+| [`@reaatech/agent-eval-harness-golden`](./packages/golden)               | Golden trajectory creation, comparison, and curation             |
+| [`@reaatech/agent-eval-harness-suite`](./packages/suite)                 | Orchestrated suite runner with results aggregation               |
+| [`@reaatech/agent-eval-harness-gate`](./packages/gate)                   | CI regression gates with JUnit/GitHub integration                |
+| [`@reaatech/agent-eval-harness-mcp-server`](./packages/mcp-server)       | Three-layer MCP tool server                                      |
+| [`@reaatech/agent-eval-harness-cli`](./packages/cli)                     | CLI with 7 subcommands for eval, judge, gate, and more           |
+| [`@reaatech/agent-eval-harness-observability`](./packages/observability) | OpenTelemetry tracing, metrics, and structured logging           |
 
 ## Documentation
 
@@ -159,11 +159,11 @@ See [`trajectories/examples/`](./trajectories/examples/) for complete sample fil
 
 The `@reaatech/agent-eval-harness-mcp-server` package exposes 13 tools across three layers:
 
-| Layer | Prefix | Use Case | Count |
-|-------|--------|----------|-------|
-| **Judge** | `eval.judge.*` | Fast, stateless atomic operations for mid-task self-evaluation | 5 tools |
+| Layer     | Prefix         | Use Case                                                             | Count   |
+| --------- | -------------- | -------------------------------------------------------------------- | ------- |
+| **Judge** | `eval.judge.*` | Fast, stateless atomic operations for mid-task self-evaluation       | 5 tools |
 | **Suite** | `eval.suite.*` | Orchestrated longer-running evaluation runs with results aggregation | 5 tools |
-| **Gate** | `eval.gate.*` | Blocking CI gate operations for regression prevention | 3 tools |
+| **Gate**  | `eval.gate.*`  | Blocking CI gate operations for regression prevention                | 3 tools |
 
 ```bash
 # Start the MCP server for Claude Desktop or other MCP clients

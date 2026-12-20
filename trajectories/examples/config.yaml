@@ -4,25 +4,25 @@
 judge:
   # Primary judge model (any provider)
   model: claude-opus
-  
+
   # Fallback models for resilience
   fallback_models:
     - gpt-4-turbo
     - gemini-pro
-  
+
   # Calibration settings
   calibration:
     enabled: false
-    human_labels: 'calibration/human-labels.jsonl'
-    calibration_method: 'temperature_scaling'
-  
+    human_labels: "calibration/human-labels.jsonl"
+    calibration_method: "temperature_scaling"
+
   # Consensus settings
   consensus:
     enabled: false
     models: [claude-opus, gpt-4-turbo]
     voting_strategy: weighted
     tie_breaker: highest_confidence
-  
+
   # Cost controls
   cost:
     budget_limit: 50.00
@@ -41,7 +41,7 @@ cost:
     gemini-pro:
       input: 2.50
       output: 7.50
-  
+
   # Budget settings
   budgets:
     per_task: 0.05
@@ -52,10 +52,10 @@ cost:
 latency:
   # Budget thresholds
   budgets:
-    per_turn_p50: 1000    # 1 second
-    per_turn_p90: 2000    # 2 seconds
-    per_turn_p99: 5000    # 5 seconds
-    trajectory_total: 30000  # 30 seconds
+    per_turn_p50: 1000 # 1 second
+    per_turn_p90: 2000 # 2 seconds
+    per_turn_p99: 5000 # 5 seconds
+    trajectory_total: 30000 # 30 seconds
 
 # Gate configuration
 gates:

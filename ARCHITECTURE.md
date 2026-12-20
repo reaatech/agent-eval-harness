@@ -63,31 +63,37 @@
 ## Design Principles
 
 ### 1. Three-Layer Architecture
+
 - **eval.judge.*** — Atomic, stateless operations for mid-task self-evaluation
 - **eval.suite.*** — Orchestrated runs for eval-driven development
 - **eval.gate.*** — CI-style pass/fail gates for regression prevention
 
 ### 2. Provider-Agnostic
+
 - Any LLM provider can be used for judging (Claude, GPT-4, Gemini, open-source)
 - Unified interface for all providers
 - Provider-specific optimizations are encapsulated
 
 ### 3. Reproducibility First
+
 - Same inputs always produce same outputs (deterministic seed management)
 - Version all configuration and golden trajectories
 - Track eval run metadata for auditability
 
 ### 4. Cost-Aware Evaluation
+
 - LLM-as-judge costs tracked per-request
 - Budget limits enforced (soft and hard)
 - Cost estimation before running expensive operations
 
 ### 5. CI-Native Design
+
 - Exit codes suitable for automation
 - JUnit XML and GitHub Actions output formatting
 - Fast gate evaluation with caching
 
 ### 6. Comprehensive Observability
+
 - OpenTelemetry tracing for every evaluation run
 - Metrics exported as OTel instruments (7 metrics)
 - Structured logging with PII redaction
@@ -434,6 +440,7 @@ The MCP server uses **stdio transport only** via `StdioServerTransport` from `@m
 ### Tool Registration
 
 All 13 tools are registered programmatically as arrays of `Tool` objects conforming to the MCP specification. Each tool has:
+
 - **name**: Fully qualified MCP tool name (e.g., `eval.judge.faithfulness`)
 - **description**: Human-readable description
 - **inputSchema**: JSON Schema for input validation (also validated via Zod at runtime)
@@ -444,21 +451,21 @@ All state (active runs, aggregated results, gate configuration, gate results) is
 
 ### Tool Inventory
 
-| Layer | Tool | File |
-|-------|------|------|
-| Layer 1 | `eval.judge.faithfulness` | `mcp-server/tools/judge/index.ts` |
-| Layer 1 | `eval.judge.relevance` | `mcp-server/tools/judge/index.ts` |
+| Layer   | Tool                          | File                              |
+| ------- | ----------------------------- | --------------------------------- |
+| Layer 1 | `eval.judge.faithfulness`     | `mcp-server/tools/judge/index.ts` |
+| Layer 1 | `eval.judge.relevance`        | `mcp-server/tools/judge/index.ts` |
 | Layer 1 | `eval.judge.tool_correctness` | `mcp-server/tools/judge/index.ts` |
-| Layer 1 | `eval.judge.cost_check` | `mcp-server/tools/judge/index.ts` |
-| Layer 1 | `eval.judge.latency_check` | `mcp-server/tools/judge/index.ts` |
-| Layer 2 | `eval.suite.run` | `mcp-server/tools/suite/index.ts` |
-| Layer 2 | `eval.suite.status` | `mcp-server/tools/suite/index.ts` |
-| Layer 2 | `eval.suite.results` | `mcp-server/tools/suite/index.ts` |
-| Layer 2 | `eval.suite.compare` | `mcp-server/tools/suite/index.ts` |
-| Layer 2 | `eval.suite.baseline` | `mcp-server/tools/suite/index.ts` |
-| Layer 3 | `eval.gate.run` | `mcp-server/tools/gate/index.ts` |
-| Layer 3 | `eval.gate.config` | `mcp-server/tools/gate/index.ts` |
-| Layer 3 | `eval.gate.diff` | `mcp-server/tools/gate/index.ts` |
+| Layer 1 | `eval.judge.cost_check`       | `mcp-server/tools/judge/index.ts` |
+| Layer 1 | `eval.judge.latency_check`    | `mcp-server/tools/judge/index.ts` |
+| Layer 2 | `eval.suite.run`              | `mcp-server/tools/suite/index.ts` |
+| Layer 2 | `eval.suite.status`           | `mcp-server/tools/suite/index.ts` |
+| Layer 2 | `eval.suite.results`          | `mcp-server/tools/suite/index.ts` |
+| Layer 2 | `eval.suite.compare`          | `mcp-server/tools/suite/index.ts` |
+| Layer 2 | `eval.suite.baseline`         | `mcp-server/tools/suite/index.ts` |
+| Layer 3 | `eval.gate.run`               | `mcp-server/tools/gate/index.ts`  |
+| Layer 3 | `eval.gate.config`            | `mcp-server/tools/gate/index.ts`  |
+| Layer 3 | `eval.gate.diff`              | `mcp-server/tools/gate/index.ts`  |
 
 ---
 
@@ -493,15 +500,15 @@ All state (active runs, aggregated results, gate configuration, gate results) is
 
 ### Command File Reference
 
-| Command | File | Lines | Key Output |
-|---------|------|-------|------------|
-| `eval` | `cli/commands/eval.command.ts` | 323 | `AggregatedResults` as JSON/CSV |
-| `judge` | `cli/commands/judge.command.ts` | 104 | `JudgeScore` JSON |
-| `compare` | `cli/commands/compare.command.ts` | 127 | `RunComparison` as JSON/MD/table |
-| `gate` | `cli/commands/gate.command.ts` | 80 | JUnit XML + GitHub annotations |
-| `golden` | `cli/commands/golden.command.ts` | 227 | Golden trajectory CRUD |
-| `report` | `cli/commands/report.command.ts` | 130 | HTML/MD/JSON report |
-| `serve` | `cli.ts` (inline) | - | Starts MCP server |
+| Command   | File                              | Lines | Key Output                       |
+| --------- | --------------------------------- | ----- | -------------------------------- |
+| `eval`    | `cli/commands/eval.command.ts`    | 323   | `AggregatedResults` as JSON/CSV  |
+| `judge`   | `cli/commands/judge.command.ts`   | 104   | `JudgeScore` JSON                |
+| `compare` | `cli/commands/compare.command.ts` | 127   | `RunComparison` as JSON/MD/table |
+| `gate`    | `cli/commands/gate.command.ts`    | 80    | JUnit XML + GitHub annotations   |
+| `golden`  | `cli/commands/golden.command.ts`  | 227   | Golden trajectory CRUD           |
+| `report`  | `cli/commands/report.command.ts`  | 130   | HTML/MD/JSON report              |
+| `serve`   | `cli.ts` (inline)                 | -     | Starts MCP server                |
 
 ---
 
@@ -633,11 +640,11 @@ Six cloud platforms are supported via Terraform modules in `infra/`:
 
 ### Additional Platforms
 
-| Platform | Compute | Module |
-|----------|---------|--------|
-| **OCI** | OKE (Kubernetes) + Object Storage | `infra/modules/oci-oke/` |
-| **Netlify** | Serverless Functions | `infra/modules/netlify/` |
-| **Vercel** | Serverless Functions | `infra/modules/vercel/` |
+| Platform    | Compute                           | Module                   |
+| ----------- | --------------------------------- | ------------------------ |
+| **OCI**     | OKE (Kubernetes) + Object Storage | `infra/modules/oci-oke/` |
+| **Netlify** | Serverless Functions              | `infra/modules/netlify/` |
+| **Vercel**  | Serverless Functions              | `infra/modules/vercel/`  |
 
 ---
 
@@ -690,20 +697,20 @@ Six cloud platforms are supported via Terraform modules in `infra/`:
 
 The library exports 10 entry points via `package.json` `exports`:
 
-| Export Path | Source | Purpose |
-|-------------|--------|---------|
-| `.` | `dist/index.js` | Main barrel (all public API) |
-| `./types` | `dist/types/index.js` | Domain types and Zod schemas |
-| `./trajectory` | `dist/trajectory/index.js` | Loader, evaluator, comparator |
-| `./tool-use` | `dist/tool-use/index.js` | Validator, schema checker, result verifier |
-| `./cost` | `dist/cost/index.js` | Tracker, budget manager, reporter |
-| `./latency` | `dist/latency/index.js` | Monitor, budget enforcer, optimizer |
-| `./judge` | `dist/judge/index.js` | Engine, calibration, prompts |
-| `./golden` | `dist/golden/index.js` | Manager, comparator, curator |
-| `./suite` | `dist/suite/index.js` | Runner, config, results, comparator |
-| `./gate` | `dist/gate/index.js` | Engine, threshold gates, CI integration |
-| `./mcp-server` | `dist/mcp-server/index.js` | MCP server factory |
-| `./observability` | `dist/observability/index.js` | Tracing, metrics, logger, dashboard |
+| Export Path       | Source                        | Purpose                                    |
+| ----------------- | ----------------------------- | ------------------------------------------ |
+| `.`               | `dist/index.js`               | Main barrel (all public API)               |
+| `./types`         | `dist/types/index.js`         | Domain types and Zod schemas               |
+| `./trajectory`    | `dist/trajectory/index.js`    | Loader, evaluator, comparator              |
+| `./tool-use`      | `dist/tool-use/index.js`      | Validator, schema checker, result verifier |
+| `./cost`          | `dist/cost/index.js`          | Tracker, budget manager, reporter          |
+| `./latency`       | `dist/latency/index.js`       | Monitor, budget enforcer, optimizer        |
+| `./judge`         | `dist/judge/index.js`         | Engine, calibration, prompts               |
+| `./golden`        | `dist/golden/index.js`        | Manager, comparator, curator               |
+| `./suite`         | `dist/suite/index.js`         | Runner, config, results, comparator        |
+| `./gate`          | `dist/gate/index.js`          | Engine, threshold gates, CI integration    |
+| `./mcp-server`    | `dist/mcp-server/index.js`    | MCP server factory                         |
+| `./observability` | `dist/observability/index.js` | Tracing, metrics, logger, dashboard        |
 
 ---
 
@@ -711,35 +718,35 @@ The library exports 10 entry points via `package.json` `exports`:
 
 ### Production Dependencies (17 packages)
 
-| Package | Purpose |
-|---------|---------|
-| `@anthropic-ai/sdk ^0.24.0` | Claude LLM provider |
-| `@google/generative-ai ^0.21.0` | Gemini LLM provider |
+| Package                            | Purpose                     |
+| ---------------------------------- | --------------------------- |
+| `@anthropic-ai/sdk ^0.24.0`        | Claude LLM provider         |
+| `@google/generative-ai ^0.21.0`    | Gemini LLM provider         |
 | `@modelcontextprotocol/sdk ^1.0.0` | MCP protocol implementation |
-| `@opentelemetry/*` (7 packages) | Tracing, metrics, exporters |
-| `ajv ^8.16.0` | JSON Schema validation |
-| `chalk ^5.3.0` | Colored terminal output |
-| `cli-progress ^3.12.0` | CLI progress bars |
-| `commander ^14.0.3` | CLI framework |
-| `json-schema ^0.4.0` | Schema type definitions |
-| `openai ^4.52.0` | OpenAI/GPT-4 LLM provider |
-| `pino ^9.2.0` | Structured JSON logging |
-| `pino-pretty ^13.1.3` | Pretty-print log output |
-| `tiktoken ^1.0.15` | Accurate token counting |
-| `yaml ^2.4.5` | YAML config parsing |
-| `zod ^3.23.8` | Runtime schema validation |
+| `@opentelemetry/*` (7 packages)    | Tracing, metrics, exporters |
+| `ajv ^8.16.0`                      | JSON Schema validation      |
+| `chalk ^5.3.0`                     | Colored terminal output     |
+| `cli-progress ^3.12.0`             | CLI progress bars           |
+| `commander ^14.0.3`                | CLI framework               |
+| `json-schema ^0.4.0`               | Schema type definitions     |
+| `openai ^4.52.0`                   | OpenAI/GPT-4 LLM provider   |
+| `pino ^9.2.0`                      | Structured JSON logging     |
+| `pino-pretty ^13.1.3`              | Pretty-print log output     |
+| `tiktoken ^1.0.15`                 | Accurate token counting     |
+| `yaml ^2.4.5`                      | YAML config parsing         |
+| `zod ^3.23.8`                      | Runtime schema validation   |
 
 ### Dev Dependencies (6 packages)
 
-| Package | Purpose |
-|---------|---------|
-| `@biomejs/biome ^1.9.4` | Linting and formatting |
-| `@types/*` (2 packages) | TypeScript type definitions |
-| `@vitest/coverage-v8 ^3.2.4` | Test coverage |
-| `husky ^9.0.11` | Git hooks |
-| `lint-staged ^15.2.7` | Pre-commit checks |
-| `typescript ^5.8.3` | TypeScript compiler |
-| `vitest ^3.2.4` | Test framework |
+| Package                      | Purpose                     |
+| ---------------------------- | --------------------------- |
+| `@biomejs/biome ^1.9.4`      | Linting and formatting      |
+| `@types/*` (2 packages)      | TypeScript type definitions |
+| `@vitest/coverage-v8 ^3.2.4` | Test coverage               |
+| `husky ^9.0.11`              | Git hooks                   |
+| `lint-staged ^15.2.7`        | Pre-commit checks           |
+| `typescript ^5.8.3`          | TypeScript compiler         |
+| `vitest ^3.2.4`              | Test framework              |
 
 ---
 
@@ -747,18 +754,18 @@ The library exports 10 entry points via `package.json` `exports`:
 
 Ten specialized skill documents in `skills/` provide domain-specific guidance:
 
-| Skill | File | Lines | Focus |
-|-------|------|-------|-------|
-| Trajectory Evaluation | `skills/trajectory-eval/skill.md` | ~180 | Multi-turn quality, coherence, goal completion |
-| Tool-Use Validation | `skills/tool-use-validation/skill.md` | ~190 | Tool selection, schema compliance, argument validation |
-| Cost Tracking | `skills/cost-tracking/skill.md` | ~180 | Per-task costs, budget alerts, optimization |
-| Latency Budgets | `skills/latency-budgets/skill.md` | ~180 | P50/P90/P99 monitoring, SLA enforcement |
-| LLM Judge | `skills/llm-judge-calibrated/skill.md` | ~210 | Provider-agnostic judge, calibration, consensus |
-| Golden Trajectories | `skills/golden-trajectories/skill.md` | ~200 | Reference trajectory creation, annotation, comparison |
-| Regression Suites | `skills/regression-suites/skill.md` | ~190 | Suite orchestration, run comparison, significance |
-| Faithfulness Scoring | `skills/faithfulness-scoring/skill.md` | ~180 | Hallucination detection, context adherence |
-| Relevance Scoring | `skills/relevance-scoring/skill.md` | ~180 | Intent alignment, response utility |
-| Eval Gating | `skills/eval-gating/skill.md` | ~190 | CI/CD quality gates, threshold/baseline/statistical gates |
+| Skill                 | File                                   | Lines | Focus                                                     |
+| --------------------- | -------------------------------------- | ----- | --------------------------------------------------------- |
+| Trajectory Evaluation | `skills/trajectory-eval/skill.md`      | ~180  | Multi-turn quality, coherence, goal completion            |
+| Tool-Use Validation   | `skills/tool-use-validation/skill.md`  | ~190  | Tool selection, schema compliance, argument validation    |
+| Cost Tracking         | `skills/cost-tracking/skill.md`        | ~180  | Per-task costs, budget alerts, optimization               |
+| Latency Budgets       | `skills/latency-budgets/skill.md`      | ~180  | P50/P90/P99 monitoring, SLA enforcement                   |
+| LLM Judge             | `skills/llm-judge-calibrated/skill.md` | ~210  | Provider-agnostic judge, calibration, consensus           |
+| Golden Trajectories   | `skills/golden-trajectories/skill.md`  | ~200  | Reference trajectory creation, annotation, comparison     |
+| Regression Suites     | `skills/regression-suites/skill.md`    | ~190  | Suite orchestration, run comparison, significance         |
+| Faithfulness Scoring  | `skills/faithfulness-scoring/skill.md` | ~180  | Hallucination detection, context adherence                |
+| Relevance Scoring     | `skills/relevance-scoring/skill.md`    | ~180  | Intent alignment, response utility                        |
+| Eval Gating           | `skills/eval-gating/skill.md`          | ~190  | CI/CD quality gates, threshold/baseline/statistical gates |
 
 Each skill follows a consistent format: What It Is, Why It Matters, How to Use It (CLI + programmatic), Key Metrics, Best Practices, Common Pitfalls, Related Skills.
 
@@ -766,16 +773,16 @@ Each skill follows a consistent format: What It Is, Why It Matters, How to Use I
 
 ## Failure Modes
 
-| Failure | Detection | Recovery |
-|---------|-----------|----------|
-| Trajectory load error | File not found, parse error | Return detailed error, suggest fixes |
-| Invalid trajectory format | Missing required fields (Zod validation) | List missing fields, show expected schema |
-| LLM API error | Non-2xx response | Retry with exponential backoff (3 retries), skip sample, continue |
-| Budget exceeded | Cost > budget limit | Stop judge, return partial results |
-| Gate evaluation error | Invalid gate config | Log error, fail open (pass) with warning |
-| Timeout | Request exceeds timeout (default 60s per trajectory) | Return partial results, log warning |
-| MCP transport disconnect | Client disconnects stdin/stdout | Server exits gracefully (SIGTERM handler) |
-| Empty trajectory directory | No JSONL files found | Return error with path, suggest glob pattern |
+| Failure                    | Detection                                            | Recovery                                                          |
+| -------------------------- | ---------------------------------------------------- | ----------------------------------------------------------------- |
+| Trajectory load error      | File not found, parse error                          | Return detailed error, suggest fixes                              |
+| Invalid trajectory format  | Missing required fields (Zod validation)             | List missing fields, show expected schema                         |
+| LLM API error              | Non-2xx response                                     | Retry with exponential backoff (3 retries), skip sample, continue |
+| Budget exceeded            | Cost > budget limit                                  | Stop judge, return partial results                                |
+| Gate evaluation error      | Invalid gate config                                  | Log error, fail open (pass) with warning                          |
+| Timeout                    | Request exceeds timeout (default 60s per trajectory) | Return partial results, log warning                               |
+| MCP transport disconnect   | Client disconnects stdin/stdout                      | Server exits gracefully (SIGTERM handler)                         |
+| Empty trajectory directory | No JSONL files found                                 | Return error with path, suggest glob pattern                      |
 
 ---
 
