@@ -33,7 +33,7 @@ jobs:
 
       - name: Download baseline results
         if: github.event_name == 'pull_request'
-        uses: dawidd6/action-download-artifact@v2
+        uses: dawidd6/action-download-artifact@v6
         with:
           workflow: ci.yml
           branch: ${{ github.base_ref }}
