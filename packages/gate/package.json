@@ -27,9 +27,9 @@
     "clean": "rm -rf dist"
   },
   "dependencies": {
-    "@reaatech/agent-eval-harness-types": "workspace:*",
     "@reaatech/agent-eval-harness-suite": "workspace:*",
-    "yaml": "^2.8.4"
+    "@reaatech/agent-eval-harness-types": "workspace:*",
+    "yaml": "^2.9.1"
   },
   "license": "MIT",
   "repository": {
@@ -38,13 +38,17 @@
     "directory": "packages/gate"
   },
   "devDependencies": {
-    "tsup": "^8.4.0",
-    "typescript": "^5.8.3",
-    "@types/node": "^26.0.1"
+    "@types/node": "^26.6.12",
+    "tsup": "^9.0.0",
+    "typescript": "npm:@typescript/typescript6@6.0.2"
   },
   "author": "Rick Somers <rick@reaatech.com> (https://reaatech.com)",
   "homepage": "https://github.com/reaatech/agent-eval-harness/tree/main/packages/gate#readme",
   "bugs": {
     "url": "https://github.com/reaatech/agent-eval-harness/issues"
+  },
+  "engines": {
+    "node": ">=22.18.0",
+    "pnpm": ">=12.30.1"
   }
 }

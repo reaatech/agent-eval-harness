@@ -29,14 +29,14 @@ infra/
 
 ## Supported Platforms
 
-| Platform | Compute | Database | Cache | Storage | Status |
-|----------|---------|----------|-------|---------|--------|
-| **AWS** | ECS Fargate | RDS PostgreSQL | ElastiCache Redis | S3 | ✅ Complete |
-| **Azure** | Container Apps | PostgreSQL | Redis Cache | Blob Storage | ✅ Complete |
-| **GCP** | Cloud Run | Cloud SQL | Memorystore | Cloud Storage | ✅ Complete |
-| **OCI** | OKE (Kubernetes) | Autonomous DB | Redis | Object Storage | ✅ Complete |
-| **Netlify** | Serverless Functions | External | External | External | ✅ Complete |
-| **Vercel** | Serverless Functions | External | External | External | ✅ Complete |
+| Platform    | Compute              | Database       | Cache             | Storage        | Status      |
+| ----------- | -------------------- | -------------- | ----------------- | -------------- | ----------- |
+| **AWS**     | ECS Fargate          | RDS PostgreSQL | ElastiCache Redis | S3             | ✅ Complete |
+| **Azure**   | Container Apps       | PostgreSQL     | Redis Cache       | Blob Storage   | ✅ Complete |
+| **GCP**     | Cloud Run            | Cloud SQL      | Memorystore       | Cloud Storage  | ✅ Complete |
+| **OCI**     | OKE (Kubernetes)     | Autonomous DB  | Redis             | Object Storage | ✅ Complete |
+| **Netlify** | Serverless Functions | External       | External          | External       | ✅ Complete |
+| **Vercel**  | Serverless Functions | External       | External          | External       | ✅ Complete |
 
 ---
 
@@ -52,11 +52,13 @@ infra/
 ### Quick Start
 
 1. Navigate to the AWS environment:
+
    ```bash
    cd environments/aws
    ```
 
 2. Copy and configure the terraform.tfvars file:
+
    ```bash
    cp terraform.tfvars.example terraform.tfvars
    # Edit terraform.tfvars with your values
@@ -68,6 +70,7 @@ infra/
    - `db_password` - Secure password for the database
 
 4. Initialize and deploy:
+
    ```bash
    terraform init
    terraform plan
@@ -109,6 +112,7 @@ infra/
 ### Quick Start
 
 1. Navigate to the Azure environment:
+
    ```bash
    cd environments/azure
    ```
@@ -121,6 +125,7 @@ infra/
    - `db_admin_password` - PostgreSQL password
 
 3. Initialize and deploy:
+
    ```bash
    terraform init
    terraform plan
@@ -148,6 +153,7 @@ infra/
 ### Quick Start
 
 1. Navigate to the GCP environment:
+
    ```bash
    cd environments/dev  # or environments/prod
    ```
@@ -158,6 +164,7 @@ infra/
    - `image_url` - Container image URL
 
 3. Initialize and deploy:
+
    ```bash
    terraform init
    terraform plan
@@ -184,6 +191,7 @@ infra/
 ### Quick Start
 
 1. Navigate to the OCI environment:
+
    ```bash
    cd environments/oci
    ```
@@ -195,6 +203,7 @@ infra/
    - `image_url` - Container image URL
 
 3. Initialize and deploy:
+
    ```bash
    terraform init
    terraform plan
@@ -221,6 +230,7 @@ infra/
 ### Quick Start
 
 1. Navigate to the Netlify environment:
+
    ```bash
    cd environments/netlify
    ```
@@ -231,6 +241,7 @@ infra/
    - `account_slug` - Account slug
 
 3. Initialize and deploy:
+
    ```bash
    terraform init
    terraform plan
@@ -258,6 +269,7 @@ infra/
 ### Quick Start
 
 1. Navigate to the Vercel environment:
+
    ```bash
    cd environments/vercel
    ```
@@ -268,6 +280,7 @@ infra/
    - `repo` - GitHub repository (owner/repo)
 
 3. Initialize and deploy:
+
    ```bash
    terraform init
    terraform plan

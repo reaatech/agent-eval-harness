@@ -26,7 +26,11 @@ npm install @reaatech/agent-eval-harness-gate
 ## Quick Start
 
 ```typescript
-import { createGateEngine, getStandardPreset, CIIntegration } from '@reaatech/agent-eval-harness-gate';
+import {
+  createGateEngine,
+  getStandardPreset,
+  CIIntegration,
+} from '@reaatech/agent-eval-harness-gate';
 
 const engine = createGateEngine(getStandardPreset().gates);
 const results = await getAggregatedResults();
@@ -40,111 +44,111 @@ console.log(`Exit code: ${CIIntegration.getExitCode(summary)}`);
 
 ### GateEngine
 
-| Method | Signature | Description |
-|--------|-----------|-------------|
-| `evaluate` | `(results: AggregatedResults, comparison?: RunComparisonResult) => GateEvaluationSummary` | Evaluate all gates against results |
-| `clearCache` | `() => void` | Clear the result cache |
-| `getGates` | `() => GateDefinition[]` | Get all registered gates |
-| `addGate` | `(gate: GateDefinition) => void` | Add a gate dynamically |
-| `removeGate` | `(name: string) => void` | Remove a gate by name |
+| Method       | Signature                                                                                 | Description                        |
+| ------------ | ----------------------------------------------------------------------------------------- | ---------------------------------- |
+| `evaluate`   | `(results: AggregatedResults, comparison?: RunComparisonResult) => GateEvaluationSummary` | Evaluate all gates against results |
+| `clearCache` | `() => void`                                                                              | Clear the result cache             |
+| `getGates`   | `() => GateDefinition[]`                                                                  | Get all registered gates           |
+| `addGate`    | `(gate: GateDefinition) => void`                                                          | Add a gate dynamically             |
+| `removeGate` | `(name: string) => void`                                                                  | Remove a gate by name              |
 
 **Factory:** `createGateEngine(gates: GateDefinition[], cacheTTL?: number): GateEngine`
 
 ### Threshold Gate Builders
 
-| Builder | Default | Description |
-|---------|---------|-------------|
-| `createOverallQualityGate(threshold?)` | `0.8` | Overall quality score >= threshold |
-| `createFaithfulnessGate(threshold?)` | `0.8` | Faithfulness score >= threshold |
-| `createRelevanceGate(threshold?)` | `0.8` | Relevance score >= threshold |
-| `createToolCorrectnessGate(threshold?)` | `0.9` | Tool correctness rate >= threshold |
-| `createCostGate(maxCost?)` | `0.05` | Cost per task <= maxCost |
-| `createLatencyGate(maxLatencyMs?)` | `5000` | P99 latency <= maxLatencyMs |
-| `createPassRateGate(minPassRate?)` | `0.95` | Pass rate >= minPassRate |
-| `createSLAViolationsGate(maxViolations?)` | `0` | SLA violations <= maxViolations |
-| `buildThresholdGates(config)` | — | Build gates from a config object |
+| Builder                                   | Default | Description                        |
+| ----------------------------------------- | ------- | ---------------------------------- |
+| `createOverallQualityGate(threshold?)`    | `0.8`   | Overall quality score >= threshold |
+| `createFaithfulnessGate(threshold?)`      | `0.8`   | Faithfulness score >= threshold    |
+| `createRelevanceGate(threshold?)`         | `0.8`   | Relevance score >= threshold       |
+| `createToolCorrectnessGate(threshold?)`   | `0.9`   | Tool correctness rate >= threshold |
+| `createCostGate(maxCost?)`                | `0.05`  | Cost per task <= maxCost           |
+| `createLatencyGate(maxLatencyMs?)`        | `5000`  | P99 latency <= maxLatencyMs        |
+| `createPassRateGate(minPassRate?)`        | `0.95`  | Pass rate >= minPassRate           |
+| `createSLAViolationsGate(maxViolations?)` | `0`     | SLA violations <= maxViolations    |
+| `buildThresholdGates(config)`             | —       | Build gates from a config object   |
 
 ### Presets
 
-| Preset | Function | Quality | Faithfulness | Relevance | Tool Correctness | Cost | Latency P99 | Pass Rate | SLA Violations |
-|--------|----------|---------|-------------|-----------|-----------------|------|-------------|-----------|----------------|
-| Standard | `getStandardPreset()` | >= 0.80 | >= 0.80 | >= 0.80 | >= 0.90 | <= $0.05 | <= 5000ms | >= 95% | — |
-| Strict | `getStrictPreset()` | >= 0.90 | >= 0.90 | >= 0.90 | >= 0.95 | <= $0.02 | <= 2000ms | >= 99% | <= 0 |
-| Lenient | `getLenientPreset()` | >= 0.60 | >= 0.60 | >= 0.60 | >= 0.70 | <= $0.10 | <= 10000ms | — | — |
+| Preset   | Function              | Quality | Faithfulness | Relevance | Tool Correctness | Cost     | Latency P99 | Pass Rate | SLA Violations |
+| -------- | --------------------- | ------- | ------------ | --------- | ---------------- | -------- | ----------- | --------- | -------------- |
+| Standard | `getStandardPreset()` | >= 0.80 | >= 0.80      | >= 0.80   | >= 0.90          | <= $0.05 | <= 5000ms   | >= 95%    | —              |
+| Strict   | `getStrictPreset()`   | >= 0.90 | >= 0.90      | >= 0.90   | >= 0.95          | <= $0.02 | <= 2000ms   | >= 99%    | <= 0           |
+| Lenient  | `getLenientPreset()`  | >= 0.60 | >= 0.60      | >= 0.60   | >= 0.70          | <= $0.10 | <= 10000ms  | —         | —              |
 
 ### Baseline Gate Builders
 
-| Builder | Description |
-|---------|-------------|
-| `createNoRegressionGate()` | Fail if any regression detected vs baseline |
-| `createImprovementGate(minImprovement?)` | Require minimum overall score improvement |
-| `createSignificanceGate(alpha?)` | Require statistical significance (default α=0.05) |
-| `createMetricRegressionGate(metric, allowDecline?)` | Per-metric regression gate with tolerance |
-| `getBaselinePreset()` | Returns `[noRegression, improvement(0)]` |
-| `getStrictBaselinePreset()` | Returns `[noRegression, improvement(0.05), significance(0.05), metricRegression × 3]` |
+| Builder                                             | Description                                                                           |
+| --------------------------------------------------- | ------------------------------------------------------------------------------------- |
+| `createNoRegressionGate()`                          | Fail if any regression detected vs baseline                                           |
+| `createImprovementGate(minImprovement?)`            | Require minimum overall score improvement                                             |
+| `createSignificanceGate(alpha?)`                    | Require statistical significance (default α=0.05)                                     |
+| `createMetricRegressionGate(metric, allowDecline?)` | Per-metric regression gate with tolerance                                             |
+| `getBaselinePreset()`                               | Returns `[noRegression, improvement(0)]`                                              |
+| `getStrictBaselinePreset()`                         | Returns `[noRegression, improvement(0.05), significance(0.05), metricRegression × 3]` |
 
 ### CI Integration
 
-| Export | Type | Description |
-|--------|------|-------------|
-| `CIIntegration` | Class (static methods) | Generate annotations, JUnit XML, PR comments, env vars |
-| `writeJUnitReport(summary, filePath)` | Function | Write JUnit XML to file |
-| `outputGitHubAnnotations(summary)` | Function | Print GitHub Actions workflow commands |
-| `setGitHubOutput(key, value)` | Function | Set GitHub Actions step output |
-| `exportForCI(summary, outputDir)` | Function | Export JUnit XML + JSON results + PR comment |
+| Export                                | Type                   | Description                                            |
+| ------------------------------------- | ---------------------- | ------------------------------------------------------ |
+| `CIIntegration`                       | Class (static methods) | Generate annotations, JUnit XML, PR comments, env vars |
+| `writeJUnitReport(summary, filePath)` | Function               | Write JUnit XML to file                                |
+| `outputGitHubAnnotations(summary)`    | Function               | Print GitHub Actions workflow commands                 |
+| `setGitHubOutput(key, value)`         | Function               | Set GitHub Actions step output                         |
+| `exportForCI(summary, outputDir)`     | Function               | Export JUnit XML + JSON results + PR comment           |
 
 **CIIntegration static methods:**
 
-| Method | Returns | Description |
-|--------|---------|-------------|
-| `generateGitHubAnnotations(summary)` | `string` | Workflow command string for GitHub Actions |
-| `generateJUnitReport(summary)` | `string` | JUnit XML for test reporters |
-| `generatePRComment(summary)` | `string` | Markdown table for PR comments |
-| `generateStepSummary(summary)` | `string` | Markdown for GitHub Actions step summary |
-| `generateEnvVars(summary)` | `Record<string, string>` | Environment variables for CI |
-| `getExitCode(summary)` | `number` | 0 if all passed, 1 otherwise |
-| `parseGateConfig(yamlString)` | `GateConfig[]` | Parse gate config from YAML |
+| Method                               | Returns                  | Description                                |
+| ------------------------------------ | ------------------------ | ------------------------------------------ |
+| `generateGitHubAnnotations(summary)` | `string`                 | Workflow command string for GitHub Actions |
+| `generateJUnitReport(summary)`       | `string`                 | JUnit XML for test reporters               |
+| `generatePRComment(summary)`         | `string`                 | Markdown table for PR comments             |
+| `generateStepSummary(summary)`       | `string`                 | Markdown for GitHub Actions step summary   |
+| `generateEnvVars(summary)`           | `Record<string, string>` | Environment variables for CI               |
+| `getExitCode(summary)`               | `number`                 | 0 if all passed, 1 otherwise               |
+| `parseGateConfig(yamlString)`        | `GateConfig[]`           | Parse gate config from YAML                |
 
 ### Types
 
 **GateDefinition**
 
-| Field | Type | Required | Description |
-|-------|------|----------|-------------|
-| `name` | `string` | yes | Unique gate name |
-| `type` | `GateType` | yes | `'threshold'` \| `'baseline-comparison'` \| `'regression'` \| `'custom'` |
-| `metric` | `string` | no | Metric to check (for threshold/baseline gates) |
-| `operator` | `GateOperator` | no | `'>='` \| `'<='` \| `'>'` \| `'<'` \| `'=='` \| `'!='` |
-| `threshold` | `number` | no | Threshold value for comparison |
-| `baseline` | `string` | no | Baseline run ID |
-| `allowRegression` | `boolean` | no | Whether regression is allowed |
-| `customFn` | `(results, comparison?) => GateResult` | no | Custom evaluation function |
-| `enabled` | `boolean` | no | Gate enabled flag (default true) |
-| `description` | `string` | no | Human-readable description |
+| Field             | Type                                   | Required | Description                                                              |
+| ----------------- | -------------------------------------- | -------- | ------------------------------------------------------------------------ |
+| `name`            | `string`                               | yes      | Unique gate name                                                         |
+| `type`            | `GateType`                             | yes      | `'threshold'` \| `'baseline-comparison'` \| `'regression'` \| `'custom'` |
+| `metric`          | `string`                               | no       | Metric to check (for threshold/baseline gates)                           |
+| `operator`        | `GateOperator`                         | no       | `'>='` \| `'<='` \| `'>'` \| `'<'` \| `'=='` \| `'!='`                   |
+| `threshold`       | `number`                               | no       | Threshold value for comparison                                           |
+| `baseline`        | `string`                               | no       | Baseline run ID                                                          |
+| `allowRegression` | `boolean`                              | no       | Whether regression is allowed                                            |
+| `customFn`        | `(results, comparison?) => GateResult` | no       | Custom evaluation function                                               |
+| `enabled`         | `boolean`                              | no       | Gate enabled flag (default true)                                         |
+| `description`     | `string`                               | no       | Human-readable description                                               |
 
 **GateResult**
 
-| Field | Type | Description |
-|-------|------|-------------|
-| `name` | `string` | Gate name |
-| `passed` | `boolean` | Whether gate passed |
-| `reason` | `string` | Pass/fail reason |
-| `actualValue` | `number?` | Actual value observed |
-| `expectedValue` | `number?` | Expected/threshold value |
-| `type` | `GateType` | Gate type |
+| Field           | Type       | Description              |
+| --------------- | ---------- | ------------------------ |
+| `name`          | `string`   | Gate name                |
+| `passed`        | `boolean`  | Whether gate passed      |
+| `reason`        | `string`   | Pass/fail reason         |
+| `actualValue`   | `number?`  | Actual value observed    |
+| `expectedValue` | `number?`  | Expected/threshold value |
+| `type`          | `GateType` | Gate type                |
 
 **GateEvaluationSummary**
 
-| Field | Type | Description |
-|-------|------|-------------|
-| `runId` | `string` | Evaluation run ID |
-| `totalGates` | `number` | Total gates evaluated |
-| `passedGates` | `number` | Gates that passed |
-| `failedGates` | `number` | Gates that failed |
-| `overallPassed` | `boolean` | All gates passed |
-| `results` | `GateResult[]` | Individual gate results |
-| `durationMs` | `number` | Evaluation duration |
-| `cacheHitRate` | `number?` | Cache hit rate (0-1) |
+| Field           | Type           | Description             |
+| --------------- | -------------- | ----------------------- |
+| `runId`         | `string`       | Evaluation run ID       |
+| `totalGates`    | `number`       | Total gates evaluated   |
+| `passedGates`   | `number`       | Gates that passed       |
+| `failedGates`   | `number`       | Gates that failed       |
+| `overallPassed` | `boolean`      | All gates passed        |
+| `results`       | `GateResult[]` | Individual gate results |
+| `durationMs`    | `number`       | Evaluation duration     |
+| `cacheHitRate`  | `number?`      | Cache hit rate (0-1)    |
 
 ## Advanced Patterns
 
@@ -234,19 +238,19 @@ jobs:
 
 ## Related Packages
 
-| Package | Description |
-|---------|-------------|
-| [@reaatech/agent-eval-harness-types](https://www.npmjs.com/package/@reaatech/agent-eval-harness-types) | Shared domain types and schemas |
-| [@reaatech/agent-eval-harness-trajectory](https://www.npmjs.com/package/@reaatech/agent-eval-harness-trajectory) | Trajectory evaluation |
-| [@reaatech/agent-eval-harness-tool-use](https://www.npmjs.com/package/@reaatech/agent-eval-harness-tool-use) | Tool-use validation |
-| [@reaatech/agent-eval-harness-cost](https://www.npmjs.com/package/@reaatech/agent-eval-harness-cost) | Cost tracking |
-| [@reaatech/agent-eval-harness-latency](https://www.npmjs.com/package/@reaatech/agent-eval-harness-latency) | Latency monitoring |
-| [@reaatech/agent-eval-harness-judge](https://www.npmjs.com/package/@reaatech/agent-eval-harness-judge) | LLM-as-judge |
-| [@reaatech/agent-eval-harness-golden](https://www.npmjs.com/package/@reaatech/agent-eval-harness-golden) | Golden trajectories |
-| [@reaatech/agent-eval-harness-suite](https://www.npmjs.com/package/@reaatech/agent-eval-harness-suite) | Suite runner |
-| [@reaatech/agent-eval-harness-cli](https://www.npmjs.com/package/@reaatech/agent-eval-harness-cli) | CLI |
-| [@reaatech/agent-eval-harness-mcp-server](https://www.npmjs.com/package/@reaatech/agent-eval-harness-mcp-server) | MCP server |
-| [@reaatech/agent-eval-harness-observability](https://www.npmjs.com/package/@reaatech/agent-eval-harness-observability) | Observability |
+| Package                                                                                                                | Description                     |
+| ---------------------------------------------------------------------------------------------------------------------- | ------------------------------- |
+| [@reaatech/agent-eval-harness-types](https://www.npmjs.com/package/@reaatech/agent-eval-harness-types)                 | Shared domain types and schemas |
+| [@reaatech/agent-eval-harness-trajectory](https://www.npmjs.com/package/@reaatech/agent-eval-harness-trajectory)       | Trajectory evaluation           |
+| [@reaatech/agent-eval-harness-tool-use](https://www.npmjs.com/package/@reaatech/agent-eval-harness-tool-use)           | Tool-use validation             |
+| [@reaatech/agent-eval-harness-cost](https://www.npmjs.com/package/@reaatech/agent-eval-harness-cost)                   | Cost tracking                   |
+| [@reaatech/agent-eval-harness-latency](https://www.npmjs.com/package/@reaatech/agent-eval-harness-latency)             | Latency monitoring              |
+| [@reaatech/agent-eval-harness-judge](https://www.npmjs.com/package/@reaatech/agent-eval-harness-judge)                 | LLM-as-judge                    |
+| [@reaatech/agent-eval-harness-golden](https://www.npmjs.com/package/@reaatech/agent-eval-harness-golden)               | Golden trajectories             |
+| [@reaatech/agent-eval-harness-suite](https://www.npmjs.com/package/@reaatech/agent-eval-harness-suite)                 | Suite runner                    |
+| [@reaatech/agent-eval-harness-cli](https://www.npmjs.com/package/@reaatech/agent-eval-harness-cli)                     | CLI                             |
+| [@reaatech/agent-eval-harness-mcp-server](https://www.npmjs.com/package/@reaatech/agent-eval-harness-mcp-server)       | MCP server                      |
+| [@reaatech/agent-eval-harness-observability](https://www.npmjs.com/package/@reaatech/agent-eval-harness-observability) | Observability                   |
 
 ## License
 

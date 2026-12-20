@@ -52,7 +52,7 @@ if (!status.withinBudget) {
 }
 
 // Track cumulative costs
-const tracker = new CostTracker({ per_trajectory: 1.00, daily: 100.00 });
+const tracker = new CostTracker({ per_trajectory: 1.0, daily: 100.0 });
 tracker.recordCost(cost);
 console.log(`Daily total: $${formatCost(tracker.getDailyTotal())}`);
 ```
@@ -78,36 +78,36 @@ const summary = generateSummary(report);
 
 ## Key Metrics
 
-| Metric | Description | Unit |
-|--------|-------------|------|
-| `total_cost` | Total evaluation cost | USD |
-| `cost_per_task` | Average cost per task | USD |
-| `cost_per_trajectory` | Average cost per trajectory | USD |
-| `budget_percentage` | Budget utilization | % |
-| `llm_cost` | LLM API costs | USD |
-| `tool_cost` | Tool invocation costs | USD |
-| `judge_cost` | LLM judge costs | USD |
+| Metric                | Description                 | Unit |
+| --------------------- | --------------------------- | ---- |
+| `total_cost`          | Total evaluation cost       | USD  |
+| `cost_per_task`       | Average cost per task       | USD  |
+| `cost_per_trajectory` | Average cost per trajectory | USD  |
+| `budget_percentage`   | Budget utilization          | %    |
+| `llm_cost`            | LLM API costs               | USD  |
+| `tool_cost`           | Tool invocation costs       | USD  |
+| `judge_cost`          | LLM judge costs             | USD  |
 
 ## Supported Models (DEFAULT_PRICING)
 
-| Model | Input ($/M tokens) | Output ($/M tokens) |
-|-------|-------------------|---------------------|
-| claude-opus | $15.00 | $75.00 |
-| claude-sonnet | $3.00 | $15.00 |
-| claude-haiku | $0.25 | $1.25 |
-| gpt-4-turbo | $10.00 | $30.00 |
-| gpt-4 | $30.00 | $60.00 |
-| gpt-4-mini | $0.15 | $0.60 |
-| gemini-pro | $2.50 | $7.50 |
-| gemini-flash | $0.50 | $1.50 |
+| Model         | Input ($/M tokens) | Output ($/M tokens) |
+| ------------- | ------------------ | ------------------- |
+| claude-opus   | $15.00             | $75.00              |
+| claude-sonnet | $3.00              | $15.00              |
+| claude-haiku  | $0.25              | $1.25               |
+| gpt-4-turbo   | $10.00             | $30.00              |
+| gpt-4         | $30.00             | $60.00              |
+| gpt-4-mini    | $0.15              | $0.60               |
+| gemini-pro    | $2.50              | $7.50               |
+| gemini-flash  | $0.50              | $1.50               |
 
 ## Budget Presets
 
-| Preset | Per Task | Per Trajectory | Daily |
-|--------|----------|----------------|-------|
-| `strict` | $0.02 | $0.50 | $50.00 |
-| `moderate` | $0.05 | $1.00 | $100.00 |
-| `lenient` | $0.10 | $2.00 | $250.00 |
+| Preset     | Per Task | Per Trajectory | Daily   |
+| ---------- | -------- | -------------- | ------- |
+| `strict`   | $0.02    | $0.50          | $50.00  |
+| `moderate` | $0.05    | $1.00          | $100.00 |
+| `lenient`  | $0.10    | $2.00          | $250.00 |
 
 ## Best Practices
 

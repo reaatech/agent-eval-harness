@@ -48,7 +48,7 @@ const engine = new JudgeEngine({
 
 const result = await engine.judge({
   type: 'relevance',
-  intent: "Reset password",
+  intent: 'Reset password',
   response: "I can help. What's your email?",
 });
 
@@ -68,11 +68,11 @@ const scores = await engine.judgeBatch([
 
 ## Key Metrics
 
-| Metric | Description | Target |
-|--------|-------------|--------|
-| `relevance_score` | Intent-response alignment | >0.85 |
-| `helpfulness_score` | Response utility | >0.80 |
-| `on_topic_rate` | Stays on subject | >0.95 |
+| Metric              | Description               | Target |
+| ------------------- | ------------------------- | ------ |
+| `relevance_score`   | Intent-response alignment | >0.85  |
+| `helpfulness_score` | Response utility          | >0.80  |
+| `on_topic_rate`     | Stays on subject          | >0.95  |
 
 ## Scoring Criteria
 
@@ -84,6 +84,7 @@ const scores = await engine.judgeBatch([
 ## Prompt Template
 
 The relevance prompt includes:
+
 - System message defining the evaluation task
 - User intent and agent response to evaluate
 - Scoring rubric (0-1 scale)

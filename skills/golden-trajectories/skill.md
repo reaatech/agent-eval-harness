@@ -125,12 +125,12 @@ const quick = quickCreateGolden(trajectory, { scenario: 'password-reset' });
 
 ## Key Metrics
 
-| Metric | Description | Target |
-|--------|-------------|--------|
-| `similarity` | Overall similarity to golden | >0.85 |
-| `turn_similarity` | Per-turn similarity | >0.80 |
-| `tool_similarity` | Tool usage similarity | >0.90 |
-| `regressions` | Count of regressions | 0 |
+| Metric            | Description                  | Target |
+| ----------------- | ---------------------------- | ------ |
+| `similarity`      | Overall similarity to golden | >0.85  |
+| `turn_similarity` | Per-turn similarity          | >0.80  |
+| `tool_similarity` | Tool usage similarity        | >0.90  |
+| `regressions`     | Count of regressions         | 0      |
 
 ## Best Practices
 

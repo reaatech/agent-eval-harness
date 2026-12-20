@@ -30,14 +30,14 @@ import { JudgeEngine } from '@reaatech/agent-eval-harness';
 
 const engine = new JudgeEngine({
   model: 'claude-opus',
-  provider: 'claude',       // 'claude' | 'gpt4' | 'gemini' | 'openrouter'
+  provider: 'claude', // 'claude' | 'gpt4' | 'gemini' | 'openrouter'
   fallbackModels: ['gpt-4-turbo'],
   temperature: 0.1,
 });
 
 const score = await engine.judge({
   type: 'faithfulness',
-  context: "Account email: john@example.com",
+  context: 'Account email: john@example.com',
   response: "I've emailed john@example.com",
 });
 
@@ -47,10 +47,13 @@ console.log(`Score: ${score.score}, Confidence: ${score.confidence}`);
 ### Batch Judgment
 
 ```typescript
-const batchResult = await engine.judgeBatch([
-  { id: 'sample-1', request: { type: 'faithfulness', context: '...', response: '...' } },
-  { id: 'sample-2', request: { type: 'relevance', intent: '...', response: '...' } },
-], 5); // concurrency
+const batchResult = await engine.judgeBatch(
+  [
+    { id: 'sample-1', request: { type: 'faithfulness', context: '...', response: '...' } },
+    { id: 'sample-2', request: { type: 'relevance', intent: '...', response: '...' } },
+  ],
+  5,
+); // concurrency
 
 console.log(`Completed: ${batchResult.completedSamples}/${batchResult.totalSamples}`);
 console.log(`Total cost: $${batchResult.totalCost}`);
@@ -94,7 +97,7 @@ console.log(`Consensus: ${result.score}, Agreement: ${result.agreement}`);
 ```typescript
 import { JudgeCostTracker } from '@reaatech/agent-eval-harness';
 
-const costTracker = new JudgeCostTracker({ budgetLimit: 50.00 });
+const costTracker = new JudgeCostTracker({ budgetLimit: 50.0 });
 
 if (costTracker.canAfford(estimate)) {
   const result = await engine.judge(request);
@@ -120,38 +123,38 @@ const { system, user } = buildPrompt(template, { context, response });
 
 ## Key Metrics
 
-| Metric | Description | Target |
-|--------|-------------|--------|
-| `calibration_error` | MAE from human labels | <0.1 |
-| `inter-judge_agreement` | Consensus rate | >0.7 |
-| `judge_cost` | Cost per judgment | <$0.01 |
-| `score_variance` | Score consistency | <0.05 |
+| Metric                  | Description           | Target |
+| ----------------------- | --------------------- | ------ |
+| `calibration_error`     | MAE from human labels | <0.1   |
+| `inter-judge_agreement` | Consensus rate        | >0.7   |
+| `judge_cost`            | Cost per judgment     | <$0.01 |
+| `score_variance`        | Score consistency     | <0.05  |
 
 ## Calibration Methods
 
-| Method | Description |
-|--------|-------------|
+| Method                | Description                                               |
+| --------------------- | --------------------------------------------------------- |
 | `temperature_scaling` | Adjusts logit temperature via grid search to minimize MAE |
-| `isotonic_regression` | Non-parametric calibration preserving ranking |
-| `linear` | Simple linear regression fit |
+| `isotonic_regression` | Non-parametric calibration preserving ranking             |
+| `linear`              | Simple linear regression fit                              |
 
 ## Supported Providers
 
-| Provider | Config Value | Model Examples | Rate Limit |
-|----------|-------------|----------------|------------|
-| Anthropic | `claude` | claude-opus, claude-sonnet, claude-haiku | 50/min |
-| OpenAI | `gpt4` | gpt-4-turbo, gpt-4, gpt-4-mini | 60/min |
-| Google | `gemini` | gemini-pro, gemini-flash | 60/min |
-| OpenRouter | `openrouter` | Any OpenAI-compatible | 30/min |
+| Provider   | Config Value | Model Examples                           | Rate Limit |
+| ---------- | ------------ | ---------------------------------------- | ---------- |
+| Anthropic  | `claude`     | claude-opus, claude-sonnet, claude-haiku | 50/min     |
+| OpenAI     | `gpt4`       | gpt-4-turbo, gpt-4, gpt-4-mini           | 60/min     |
+| Google     | `gemini`     | gemini-pro, gemini-flash                 | 60/min     |
+| OpenRouter | `openrouter` | Any OpenAI-compatible                    | 30/min     |
 
 ## Available Judge Types
 
-| Type | Required Fields | Template |
-|------|----------------|----------|
-| `faithfulness` | context, response | getFaithfulnessTemplate() |
-| `relevance` | intent, response | getRelevanceTemplate() |
+| Type               | Required Fields                                  | Template                     |
+| ------------------ | ------------------------------------------------ | ---------------------------- |
+| `faithfulness`     | context, response                                | getFaithfulnessTemplate()    |
+| `relevance`        | intent, response                                 | getRelevanceTemplate()       |
 | `tool_correctness` | response, expected_tool, actual_tool, arguments? | getToolCorrectnessTemplate() |
-| `overall_quality` | response, context?, intent? | getOverallQualityTemplate() |
+| `overall_quality`  | response, context?, intent?                      | getOverallQualityTemplate()  |
 
 ## Best Practices
 

@@ -9,12 +9,16 @@
     "directory": "packages/infra"
   },
   "devDependencies": {
-    "@types/node": "^26.0.1"
+    "@types/node": "^26.6.12"
   },
   "author": "Rick Somers <rick@reaatech.com> (https://reaatech.com)",
   "homepage": "https://github.com/reaatech/agent-eval-harness/tree/main/packages/infra#readme",
   "bugs": {
     "url": "https://github.com/reaatech/agent-eval-harness/issues"
   },
-  "license": "MIT"
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.18.0",
+    "pnpm": ">=12.30.1"
+  }
 }

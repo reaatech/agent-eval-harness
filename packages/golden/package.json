@@ -31,9 +31,9 @@
     "@reaatech/agent-eval-harness-trajectory": "workspace:*"
   },
   "devDependencies": {
-    "@types/node": "^26.0.1",
-    "tsup": "^8.4.0",
-    "typescript": "^5.8.3"
+    "@types/node": "^26.6.12",
+    "tsup": "^9.0.0",
+    "typescript": "npm:@typescript/typescript6@6.0.2"
   },
   "license": "MIT",
   "repository": {
@@ -45,5 +45,9 @@
   "homepage": "https://github.com/reaatech/agent-eval-harness/tree/main/packages/golden#readme",
   "bugs": {
     "url": "https://github.com/reaatech/agent-eval-harness/issues"
+  },
+  "engines": {
+    "node": ">=22.18.0",
+    "pnpm": ">=12.30.1"
   }
 }
