@@ -1,6 +1,6 @@
 {
   "name": "@reaatech/agent-eval-harness-tool-use",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Tool-use validation (selection, schema compliance, result verification) for agent-eval-harness",
   "type": "module",
   "main": "./dist/index.cjs",
