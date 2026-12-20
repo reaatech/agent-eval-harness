@@ -34,7 +34,7 @@
     "@reaatech/agent-eval-harness-gate": "workspace:*",
     "@reaatech/agent-eval-harness-cost": "workspace:*",
     "@reaatech/agent-eval-harness-latency": "workspace:*",
-    "zod": "^4.4.3"
+    "zod": "^4.6.6"
   },
   "license": "MIT",
   "repository": {
