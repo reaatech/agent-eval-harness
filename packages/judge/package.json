@@ -27,10 +27,10 @@
     "clean": "rm -rf dist"
   },
   "dependencies": {
-    "@anthropic-ai/sdk": "^1.23.0",
+    "@anthropic-ai/sdk": "^1.25.0",
     "@google/generative-ai": "^0.24.1",
     "@reaatech/agent-eval-harness-types": "workspace:*",
-    "openai": "^7.79.0"
+    "openai": "^7.82.1"
   },
   "license": "MIT",
   "repository": {
